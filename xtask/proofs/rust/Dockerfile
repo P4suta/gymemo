@@ -15,7 +15,7 @@ ADD --checksum=sha256:0042d2688bf1550270def4a79c96aaeea138631818cb4ab5480120f2d5
 ADD --checksum=sha256:ca1f81a5b86533eb45ab97e0064aa88e925e53aab9a698ca6331a7cad1f85f07 https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-${NEXTEST_VERSION}/cargo-nextest-${NEXTEST_VERSION}-aarch64-unknown-linux-gnu.tar.gz /nextest.tar.gz
 
 # Kani's bundle needs glibc 2.39, so the base is Debian trixie.
-FROM docker.io/library/rust:1.99.1-slim-trixie@sha256:d5928c68f8909c141df1bef47ac2c99c025fc9480d09870e08c3783b270eedec
+FROM docker.io/library/rust:1.99.1-slim-trixie@sha256:f6c4a35d21dbb3c89d7a8d056c193e94fc09037f2b58dd858b09c39a47dd02d7
 ARG KANI_VERSION
 ARG TARGETARCH
 RUN cargo install --locked kani-verifier@${KANI_VERSION} cargo-mutants@27.1.0 \
