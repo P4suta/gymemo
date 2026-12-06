@@ -33,7 +33,7 @@ jobs:
           persist-credentials: false
       - uses: jdx/mise-action@5228313ee0372e111a38da051671ca30fc5a96db # v3.6.3
         with:
-          version: "2026.11.6"
+          version: "2026.12.2"
           install_args: rust just
       - name: Require the owner's result for the exact main commit
         env:
@@ -59,7 +59,7 @@ jobs:
           persist-credentials: false
       - uses: jdx/mise-action@5228313ee0372e111a38da051671ca30fc5a96db # v3.6.3
         with:
-          version: "2026.11.6"
+          version: "2026.12.2"
           install_args: rust just xcodegen github:rorkai/App-Store-Connect-CLI github:anchore/syft
       - if: github.run_attempt == 1
         run: mise x -- just generate

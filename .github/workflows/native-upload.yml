@@ -83,7 +83,7 @@ jobs:
           fetch-depth: 0
       - uses: jdx/mise-action@5228313ee0372e111a38da051671ca30fc5a96db # v3.6.3
         with:
-          version: "2026.11.6"
+          version: "2026.12.2"
           install_args: rust just
       - name: Admit original signing and package bytes
         id: package
@@ -129,7 +129,7 @@ jobs:
           sparse-checkout: mise.toml
       - uses: jdx/mise-action@5228313ee0372e111a38da051671ca30fc5a96db # v3.6.3
         with:
-          version: "2026.11.6"
+          version: "2026.12.2"
           install_args: github:rorkai/App-Store-Connect-CLI
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -209,7 +209,7 @@ jobs:
           persist-credentials: false
       - uses: jdx/mise-action@5228313ee0372e111a38da051671ca30fc5a96db # v3.6.3
         with:
-          version: "2026.11.6"
+          version: "2026.12.2"
           install_args: rust
       - name: Check requested upload
         env:
