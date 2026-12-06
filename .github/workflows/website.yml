@@ -30,7 +30,7 @@ jobs:
           persist-credentials: false
       - uses: jdx/mise-action@5228313ee0372e111a38da051671ca30fc5a96db # v3.6.3
         with:
-          version: "2026.11.6"
+          version: "2026.12.2"
           install_args: rust node just github:anchore/syft
       - run: mise x -- just setup
       - run: mise x -- just check-website
@@ -83,7 +83,7 @@ jobs:
             website/wrangler.jsonc
       - uses: jdx/mise-action@5228313ee0372e111a38da051671ca30fc5a96db # v3.6.3
         with:
-          version: "2026.11.6"
+          version: "2026.12.2"
           install_args: node
       - name: Install the pinned provider tool without repository hooks
         working-directory: website
@@ -99,7 +99,7 @@ jobs:
         run: gh attestation verify candidate/website-candidate.tar --repo "$GITHUB_REPOSITORY" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/website.yml" --source-ref refs/heads/main --source-digest "$GITHUB_SHA" --signer-digest "$GITHUB_SHA"
       - run: tar --extract --file candidate/website-candidate.tar --directory website
       - id: doppler
-        uses: dopplerhq/secrets-fetch-action@451892f16195f9ac360e1a5bcbf0b5fd0e957534 # v2.0.0
+        uses: dopplerhq/secrets-fetch-action@b2b4eeeab4991d60546bcba16f46a189eda9e764 # v2.0.1
         with:
           auth-method: oidc
           doppler-identity-id: ${{ vars.DOPPLER_IDENTITY_ID }}
@@ -130,7 +130,7 @@ jobs:
           persist-credentials: false
       - uses: jdx/mise-action@5228313ee0372e111a38da051671ca30fc5a96db # v3.6.3
         with:
-          version: "2026.11.6"
+          version: "2026.12.2"
           install_args: node just
       - run: mise x -- just setup
       - run: mise x -- just check-public-website
